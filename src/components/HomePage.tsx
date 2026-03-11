@@ -11,12 +11,12 @@ import {
 import { useNavigate } from "react-router-dom";
 
 const materiais = [
-  "Móveis",
-  "Eletrodomésticos",
-  "Eletrônicos",
-  "Óleo de cozinha",
-  "Entulhos",
-  "Recicláveis",
+  { path: "moveis", nome: "Móveis" },
+  { path: "eletrodomesticos", nome: "Eletrodomésticos" },
+  { path: "eletronicos", nome: "Eletrônicos" },
+  { path: "oleo-de-cozinha", nome: "Óleo de cozinha" },
+  { path: "entulhos", nome: "Entulhos" },
+  { path: "reciclaveis", nome: "Recicláveis" },
 ];
 
 const HomePage: React.FC = () => {
@@ -63,7 +63,7 @@ const HomePage: React.FC = () => {
         >
           {materiais.map((material) => (
             <Card
-              key={material}
+              key={material.path}
               sx={{
                 cursor: "pointer",
                 textAlign: "center",
@@ -72,10 +72,10 @@ const HomePage: React.FC = () => {
                   backgroundColor: "#e8f5e9",
                 },
               }}
-              onClick={() => escolherMaterial(material)}
+              onClick={() => escolherMaterial(material.path)}
             >
               <CardContent>
-                <Typography variant="h6">{material}</Typography>
+                <Typography variant="h6">{material.nome}</Typography>
               </CardContent>
             </Card>
           ))}
